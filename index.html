@@ -22,19 +22,16 @@
   <button slot="ar-button">See us in your room</button>
 </model-viewer>
 <button id="play">Hear our invitation</button>
-<audio id="voice" src="voice.mp3" preload="auto"></audio>
+<audio id="voice" src="voice.mp3" preload="auto" loop></audio>
 <script>
   const viewer = document.querySelector('model-viewer');
   const voice = document.getElementById('voice');
   const playFromStart = () => { voice.currentTime = 0; voice.play().catch(() => {}); };
 
   document.getElementById('play').addEventListener('click', playFromStart);
-
-  // The tap is what allows a phone to play sound, so start on the AR button
   viewer.querySelector('[slot="ar-button"]').addEventListener('click', playFromStart);
 
   viewer.addEventListener('ar-status', (event) => {
-    // Where the phone reports it, restart once AR has opened
     if (event.detail.status === 'session-started') playFromStart();
     if (event.detail.status === 'not-presenting' || event.detail.status === 'failed') voice.pause();
   });
